@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Anime Tracker</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .anime-list {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .anime-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border-radius: 5px;
+        }
+        .anime-item img {
+            width: 60px;
+            height: 90px;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+        .anime-info {
+            flex-grow: 1;
+        }
+        .progress {
+            width: 100px;
+            height: 10px;
+            background-color: #444;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: #00aaff;
+            width: 0;
+            transition: width 0.3s;
+        }
+        button {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #444;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Anime</h1>
+    <input type="text" class="search-bar" placeholder="Search..." onkeyup="searchAnime()">
+    <div class="anime-list" id="animeList">
+        <div class="anime-item">
+            <img src="https://via.placeholder.com/60x90?text=Demon+Slayer" alt="Demon Slayer">
+            <div class="anime-info">
+                <strong>Demon Slayer</strong><br>
+                <span>Episodes: 91/?</span>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 50%;"></div>
+                </div>
+            </div>
+            <button onclick="addEpisode(this)">+ Episode</button>
+        </div>
+        <div class="anime-item">
+            <img src="https://via.placeholder.com/60x90?text=Attack+on+Titan" alt="Attack on Titan">
+            <div class="anime-info">
+                <strong>Attack on Titan</strong><br>
+                <span>Episodes: 87/?</span>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 70%;"></div>
+                </div>
+            </div>
+            <button onclick="addEpisode(this)">+ Episode</button>
+        </div>
+        <div class="anime-item">
+            <img src="https://via.placeholder.com/60x90?text=My+Hero+Academia" alt="My Hero Academia">
+            <div class="anime-info">
+                <strong>My Hero Academia</strong><br>
+                <span>Episodes: 113/?</span>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 30%;"></div>
+                </div>
+            </div>
+            <button onclick="addEpisode(this)">+ Episode</button>
+        </div>
+    </div>
+
+    <script>
+        function addEpisode(button) {
+            const progressBar = button.previousElementSibling.querySelector('.progress-bar');
+            let width = parseInt(progressBar.style.width) || 0;
+            width = Math.min(width + 10, 100);
+            progressBar.style.width = width + '%';
+        }
+
+        function searchAnime() {
+            let input = document.querySelector('.search-bar').value.toLowerCase();
+            let items = document.querySelectorAll('.anime-item');
+            items.forEach(item => {
+                let text = item.querySelector('.anime-info strong').textContent.toLowerCase();
+                item.style.display = text.includes(input) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
